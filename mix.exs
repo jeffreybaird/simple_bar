@@ -2,14 +2,16 @@ defmodule SimpleBar.Mixfile do
   use Mix.Project
 
   def project do
-    [app: :simple_bar,
-     version: "0.0.7",
-     elixir: "~> 1.15",
-     build_embedded: Mix.env() == :prod,
-     start_permanent: Mix.env() == :prod,
-     description: "The simplest cli progress bar",
-     package: package(),
-     deps: deps()]
+    [
+      app: :simple_bar,
+      version: "0.1.0",
+      elixir: "~> 1.15",
+      build_embedded: Mix.env() == :prod,
+      start_permanent: Mix.env() == :prod,
+      description: "The simplest cli progress bar",
+      package: package(),
+      deps: deps()
+    ]
   end
 
   def package do
@@ -37,7 +39,6 @@ defmodule SimpleBar.Mixfile do
   #
   # Type "mix help deps" for more examples and options
   defp deps do
-    [{:earmark, "~> 1.4", only: :dev},
-    {:ex_doc, "~> 0.34", only: :dev}]
+    [{:earmark, "~> 1.4", only: :dev}, {:ex_doc, "~> 0.34", only: :dev}]
   end
 end

@@ -1,6 +1,4 @@
 defmodule SimpleBar do
-
-
   @doc """
   Entry method for simple bar. Pass the total size of the items to process. The module always returns the object you pass it in order to make it pipe-able.
 
@@ -9,14 +7,14 @@ defmodule SimpleBar do
   :ok
 
   """
-  @spec start(any,integer) :: any
+  @spec start(any, integer) :: any
   def start(item_to_return, total) do
-    percent_done(0,total)
-      |> bar
-      |> IO.write
+    percent_done(0, total)
+    |> bar
+    |> IO.write()
+
     item_to_return
   end
-
 
   @doc """
   Increments the bar by a given amount and returns the item it is given.
@@ -25,11 +23,12 @@ defmodule SimpleBar do
   iex> SimpleBar.step(:ok, 10,100)
   :ok
   """
-  @spec step(any, integer,integer) :: any
-  def step(item_to_return,number_done,total) do
-    percent_done(number_done,total)
-      |> bar
-      |> IO.write
+  @spec step(any, integer, integer) :: any
+  def step(item_to_return, number_done, total) do
+    percent_done(number_done, total)
+    |> bar
+    |> IO.write()
+
     item_to_return
   end
 
@@ -40,33 +39,28 @@ defmodule SimpleBar do
   iex> SimpleBar.percent_done(1,10)
   10.0
   """
-  @spec percent_done(integer(),integer()) :: float
-  def percent_done(number_done,total) do
-    (number_done/total) * 100
-      |> Float.floor
+  @spec percent_done(integer(), integer()) :: float
+  def percent_done(number_done, total) do
+    (number_done / total * 100)
+    |> Float.floor()
   end
+
+  @bar_width 50
 
   @doc """
-  This produces the string with a bar of the correct length to be consumed later.
+  Produces a fixed-width bar string. The bracket width is always #{@bar_width} characters;
+  "=" fills from the left as percentage increases.
 
-  iex> SimpleBar.bar(10)
-  ~c"\r10% Done [===========]"
+  iex> SimpleBar.bar(0.0)
+  ~c"\r0.0% Done [                                                  ]"
+
+  iex> SimpleBar.bar(100.0)
+  ~c"\r100.0% Done [==================================================]"
   """
   @spec bar(float) :: charlist
-  def bar(remaining_per) do
-    str = "="
-    percentage = remaining_per
-    _bar(remaining_per, str,percentage)
+  def bar(percentage) do
+    filled = round(percentage / 100 * @bar_width)
+    empty = @bar_width - filled
+    ~c"\r#{percentage}% Done [#{String.duplicate("=", filled)}#{String.duplicate(" ", empty)}]"
   end
-
-  defp _bar(0.0,str,percentage) do
-    ~c"\r#{percentage}% Done [#{str}]"
-  end
-
-  defp _bar(remaining_per,str,percentage) do
-    int_str = "#{str}="
-    _bar(remaining_per-1.0, int_str,percentage)
-  end
-
-
 end
