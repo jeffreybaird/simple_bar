@@ -50,9 +50,9 @@ defmodule SimpleBar do
   This produces the string with a bar of the correct length to be consumed later.
 
   iex> SimpleBar.bar(10)
-  '\r10% Done [===========]'
+  ~c"\r10% Done [===========]"
   """
-  @spec bar(float) :: char_list
+  @spec bar(float) :: charlist
   def bar(remaining_per) do
     str = "="
     percentage = remaining_per
@@ -60,7 +60,7 @@ defmodule SimpleBar do
   end
 
   defp _bar(0.0,str,percentage) do
-    '\r#{percentage}% Done [#{str}]'
+    ~c"\r#{percentage}% Done [#{str}]"
   end
 
   defp _bar(remaining_per,str,percentage) do
